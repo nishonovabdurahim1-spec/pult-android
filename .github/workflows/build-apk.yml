@@ -8,6 +8,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Fayllarni ildizga keltirish
+        run: |
+          if [ ! -f package.json ]; then
+            P=$(find . -name package.json -not -path "*/node_modules/*" -not -path "./.git/*" | head -1)
+            [ -z "$P" ] && { echo "package.json topilmadi"; exit 1; }
+            D=$(dirname "$P")
+            echo "Papka topildi: $D"
+            cp -a "$D"/. .
+          fi
+          ls -la
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -24,7 +34,7 @@ jobs:
           sed -i 's#<application#<uses-permission android:name="android.permission.CAMERA"/><uses-feature android:name="android.hardware.camera" android:required="false"/><application#' $M
           grep -q usesCleartextTraffic $M || sed -i 's#<application#<application android:usesCleartextTraffic="true"#' $M
           cat $M
-      - name: To'liq ekran (MainActivity)
+      - name: Toliq ekran (MainActivity)
         run: cp android-patch/MainActivity.java android/app/src/main/java/uz/pult/app/MainActivity.java
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug

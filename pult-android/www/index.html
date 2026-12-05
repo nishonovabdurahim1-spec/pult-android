@@ -38,8 +38,8 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .tr{flex:1;width:2.875rem;min-height:4rem;background:var(--ln);border-radius:1.4375rem;position:relative;touch-action:none;overflow:hidden}
 .fl{position:absolute;bottom:0;left:0;right:0;background:var(--fc);height:50%}
 .fd .v{font:700 .875rem var(--m)}
-.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.6rem;overflow:auto;max-height:100%;padding-bottom:.2rem}
-.tile{position:relative;height:4.25rem;background:var(--ln);border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;font:700 .75rem system-ui;padding:.2rem}
+.apps{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);gap:.5rem;margin-top:.6rem;overflow:auto;max-height:100%;padding-bottom:.2rem}
+.tile{position:relative;height:var(--th,4.25rem);background:var(--ln);border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;font:700 .75rem system-ui;padding:.2rem}
 .tile span{font:800 .8125rem var(--m);color:var(--bg);background:var(--tc);padding:.12rem .4rem}
 .tile em{font-style:normal;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .tile.add{background:none;border:.125rem dashed var(--a);color:var(--a)}
@@ -63,6 +63,11 @@ h2{margin:0;font:800 1.25rem var(--m);letter-spacing:.2rem;color:var(--a)}
 .bd{display:flex;gap:.75rem;flex:1;min-height:0}.bd>*{flex:1;min-width:0}.bd>.kp{flex:2}.kp{display:flex;flex-direction:column;gap:.625rem;min-height:0}.kp>.row{flex:1;min-height:0}
 .pw{height:auto}.sm{height:auto}.row{min-height:0}
 .page{padding-left:max(1.25rem,env(safe-area-inset-left));padding-right:max(1.25rem,env(safe-area-inset-right))}
+.tile img{height:2.4rem;width:2.4rem;object-fit:cover;border-radius:.3rem}
+.tile .x{padding:.3rem .65rem}
+input[type=range]{padding:0}input[type=color]{height:2.6rem;padding:.15rem}
+.cu{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}.cu label{display:flex;flex-direction:column;gap:.3rem;font:600 .7rem var(--m);color:var(--mu)}
+.cs{display:flex;flex-direction:column;gap:.35rem}
 </style></head><body>
 <div class="app">
 <div class="pager" id="pager">
@@ -114,13 +119,28 @@ h2{margin:0;font:800 1.25rem var(--m);letter-spacing:.2rem;color:var(--a)}
 <div class="pn" style="--c1:var(--c)"><div class="lb">USB HOLATI</div><div class="ln" id="cUsb" style="margin-top:.4rem">--</div><div class="ln" style="margin-top:.6rem">USB uchun bir marta: telefonda <b>Sozlamalar → Telefon haqida → Qurilish raqami</b>ni 7 marta bosing, so'ng <b>Dasturchi sozlamalari → USB debugging</b>ni yoqing. Kabelni ulab, telefondagi ruxsatni tasdiqlang.</div></div>
 <button class="go" id="rePair">QAYTA JUFTLASH (QR)</button></div>
 
-<div class="ov" id="theme"><div class="hd"><h2>RANGLAR</h2><button class="chip" onclick="closeOv('theme')">YOPISH</button></div><div class="th" id="thGrid"></div></div>
+<div class="ov" id="theme"><div class="hd"><h2>RANGLAR</h2><button class="chip" onclick="closeOv('theme')">YOPISH</button></div><div class="th" id="thGrid"></div>
+ <div class="lb" style="margin-top:.4rem">O'ZINGIZ SOZLANG: RANGLAR</div>
+ <div class="cu"><label>Fon<input type="color" id="c_bg"></label><label>Asosiy<input type="color" id="c_a"></label><label>Qo'shimcha<input type="color" id="c_b"></label><label>Uchinchi<input type="color" id="c_c"></label></div>
+ <div class="lb">FON RASMI</div>
+ <div class="row"><button class="md" id="bgPick">GALEREYADAN TANLASH</button><button class="md" id="bgClr">RASMNI O'CHIRISH</button></div>
+ <div class="cs"><div class="lb">RASM XIRALIGI</div><input type="range" id="dim" min="0" max="90"></div>
+ <div class="lb">ILOVALAR USTUNI</div>
+ <div class="row"><button class="md" data-cols="3">3</button><button class="md" data-cols="4">4</button><button class="md" data-cols="5">5</button><button class="md" data-cols="6">6</button></div>
+ <div class="cs"><div class="lb">ILOVA TUGMASI BALANDLIGI</div><input type="range" id="thh" min="3" max="8" step="0.25"></div>
+ <button class="go" id="cuReset">KO'RINISHNI STANDARTGA QAYTARISH</button>
+ <input type="file" id="fileIn" accept="image/*" hidden></div>
 
 <div class="ov" id="add"><div class="hd"><h2>ILOVA QO'SHISH</h2><button class="chip" onclick="closeOv('add')">YOPISH</button></div>
  <input id="q" placeholder="Qidirish (kompyuterdagi dasturlar)">
  <div id="inst" style="display:flex;flex-direction:column"></div>
  <div class="lb" style="margin-top:.5rem">YOKI QO'LDA</div>
  <input id="mn" placeholder="Nomi (masalan: Chrome)"><input id="mt" placeholder="Yo'li yoki havola (C:\...\app.exe yoki https://...)"><button class="go" id="mg">QO'SHISH</button></div>
+<div class="ov" id="astyle"><div class="hd"><h2 id="asT">ILOVA</h2><button class="chip" onclick="closeOv('astyle')">YOPISH</button></div>
+ <div class="lb">BELGI (emoji yoki 1-3 harf)</div><input id="asTxt" maxlength="3">
+ <div class="lb">RANG</div><input type="color" id="asCol">
+ <div class="row"><button class="md" id="asImg">RASM TANLASH</button><button class="md" id="asNoImg">RASMNI OLIB TASHLASH</button></div>
+ <button class="go" id="asSave">SAQLASH</button></div>
 <div class="ov" id="scanView" style="padding:0;background:#000"><video id="scanVid" playsinline muted style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
 <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none"><div style="height:70%;aspect-ratio:1;border:.2rem solid var(--a);clip-path:var(--cut)"></div></div>
 <div class="hd" style="position:relative;padding:.9rem 1.25rem"><h2 style="text-shadow:0 0 .5rem #000">QR-KODNI KO'RSATING</h2><button class="chip" id="scanCancel">BEKOR</button></div></div>
@@ -134,6 +154,37 @@ function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');cl
 function closeOv(id){$('#'+id).classList.remove('show')}
 /* ---- mavzular ---- */
 const mix=(x,y,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const a=p(x),b=p(y);return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+/* ---- sozlamalar: ranglar, fon rasmi, ilova belgilari ---- */
+let UI={},AS={};try{UI=JSON.parse(localStorage.ui)||{}}catch(e){}try{AS=JSON.parse(localStorage.as)||{}}catch(e){}
+const keep=(k,v)=>{try{localStorage[k]=JSON.stringify(v);return true}catch(e){toast("Xotira to'lgan, kichikroq rasm tanlang");return false}};
+const refresh=()=>applyTheme(localStorage.theme||'aralash');
+function applyUI(){const r=document.documentElement.style,app=$('.app');
+ if(UI.bg){r.setProperty('--bg',UI.bg);r.setProperty('--p',mix(UI.bg,'#ffffff',.07));r.setProperty('--ln',mix(UI.bg,'#ffffff',.16));r.setProperty('--mu',mix('#F1F3F5',UI.bg,.45));$('meta[name=theme-color]').content=UI.bg}
+ ['a','b','c'].forEach(k=>{if(UI[k])r.setProperty('--'+k,UI[k])});
+ r.setProperty('--cols',UI.cols||3);r.setProperty('--th',(UI.th||4.25)+'rem');
+ const bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+ if(UI.img&&/^#[0-9a-f]{6}$/i.test(bg)){const d=(UI.dim==null?55:UI.dim)/100,rgb=[1,3,5].map(i=>parseInt(bg.slice(i,i+2),16)).join(',');
+  app.style.background=`linear-gradient(rgba(${rgb},${d}),rgba(${rgb},${d})),url("${UI.img}") center/cover no-repeat`;
+  r.setProperty('--p',mix(bg,'#ffffff',.07)+'cc')}
+ else app.style.background=''}
+function syncCu(){const cs=getComputedStyle(document.documentElement);['bg','a','b','c'].forEach(k=>{const v=cs.getPropertyValue('--'+k).trim();if(/^#[0-9a-f]{6}$/i.test(v))$('#c_'+k).value=v});
+ $('#dim').value=UI.dim==null?55:UI.dim;$('#thh').value=UI.th||4.25;$$('[data-cols]').forEach(b=>b.classList.toggle('on',+b.dataset.cols===(UI.cols||3)))}
+function pickImg(max,type,cb){const f=$('#fileIn');f.value='';f.onchange=()=>{const file=f.files[0];if(!file)return;const im=new Image(),u=URL.createObjectURL(file);
+ im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+  c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);cb(c.toDataURL(type,.8))};im.onerror=()=>toast('Rasm ochilmadi');im.src=u};f.click()}
+['bg','a','b','c'].forEach(k=>$('#c_'+k).oninput=e=>{UI[k]=e.target.value;keep('ui',UI);refresh()});
+$('#bgPick').onclick=()=>pickImg(1280,'image/jpeg',d=>{UI.img=d;if(keep('ui',UI))refresh();else delete UI.img});
+$('#bgClr').onclick=()=>{delete UI.img;keep('ui',UI);refresh()};
+$('#dim').oninput=e=>{UI.dim=+e.target.value;keep('ui',UI);applyUI()};
+$('#thh').oninput=e=>{UI.th=+e.target.value;keep('ui',UI);applyUI()};
+$$('[data-cols]').forEach(b=>b.onclick=()=>{UI.cols=+b.dataset.cols;keep('ui',UI);applyUI();syncCu()});
+$('#cuReset').onclick=()=>{UI={};keep('ui',UI);refresh();syncCu();toast('Standart ko\'rinish qaytdi')};
+let asI=-1,asImg=null,asCol=false;
+function openAS(i){asI=i;const a=apps[i],st=AS[a.target]||{};asImg=st.img||null;asCol=!!st.col;$('#asT').textContent=a.name.slice(0,18).toUpperCase();$('#asTxt').value=st.txt||'';$('#asCol').value=st.col||'#3DF5D0';$('#astyle').classList.add('show')}
+$('#asCol').oninput=()=>{asCol=true};
+$('#asImg').onclick=()=>pickImg(160,'image/png',d=>{asImg=d;toast('Rasm tanlandi, SAQLASH ni bosing')});
+$('#asNoImg').onclick=()=>{asImg=null;toast('Rasm olib tashlandi, SAQLASH ni bosing')};
+$('#asSave').onclick=()=>{const a=apps[asI];AS[a.target]={txt:$('#asTxt').value.trim(),col:asCol?$('#asCol').value:'',img:asImg};if(keep('as',AS)){closeOv('astyle');renderApps()}};
 const THEMES=[
 {id:'aralash',n:'Neon + Tun',bg:'#0B0716',a:'#3DF5D0',b:'#FF4FD8',c:'#8B5CF6'},
 {id:'limon',n:'Neon limon',bg:'#0B0B0B',a:'#A6F51E',b:'#4D6B12'},
@@ -146,11 +197,11 @@ function applyTheme(id){const t=THEMES.find(x=>x.id===id)||THEMES[0],r=document.
  r.setProperty('--bg',t.bg);r.setProperty('--p',mix(t.bg,'#ffffff',.07));r.setProperty('--ln',mix(t.bg,'#ffffff',.16));
  r.setProperty('--a',t.a);r.setProperty('--b',t.b);r.setProperty('--c',t.c||mix(t.a,t.b,.5));r.setProperty('--mu',mix(tx,t.bg,.45));
  $('meta[name=theme-color]').content=t.bg;localStorage.theme=t.id;
- $$('.tc').forEach(e=>e.classList.toggle('on',e.dataset.id===t.id))}
-function openTheme(){$('#theme').classList.add('show')}
+ $$('.tc').forEach(e=>e.classList.toggle('on',e.dataset.id===t.id));applyUI()}
+function openTheme(){syncCu();$('#theme').classList.add('show')}
 $('#thGrid').innerHTML='';THEMES.forEach(t=>{const c=t.c||mix(t.a,t.b,.5),b=document.createElement('button');b.className='tc';b.dataset.id=t.id;
  b.innerHTML=`<div class="pv" style="background:${t.bg}"><i style="border-color:${t.a}"></i><s style="background:${t.b}"></s><u style="background:${t.a}"></u></div><b></b><div class="sw"><i style="background:${t.bg};border:1px solid #666"></i><i style="background:${t.a}"></i><i style="background:${t.b}"></i></div>`;
- b.querySelector('b').textContent=t.n;b.onclick=()=>{vib();applyTheme(t.id)};$('#thGrid').appendChild(b)});
+ b.querySelector('b').textContent=t.n;b.onclick=()=>{vib();['bg','a','b','c'].forEach(k=>delete UI[k]);keep('ui',UI);applyTheme(t.id);syncCu()};$('#thGrid').appendChild(b)});
 applyTheme(localStorage.theme||'aralash');
 /* ---- ulanish (Wi-Fi / USB) ---- */
 const SAVE=(k,v)=>localStorage.setItem(k,JSON.stringify(v)),LOAD=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
@@ -248,12 +299,13 @@ FD.forEach(f=>{const d=document.createElement('div');d.className='fd';d.innerHTM
 async function loadVol(){try{const v=await api('/api/volume');FD.forEach(f=>{if(v[f.t]!=null)f.set(v[f.t])})}catch(e){}}
 /* ---- ilovalar ---- */
 let apps=[],edit=false;const TC=['--a','--b','--c'];
-$('#editBtn').onclick=()=>{edit=!edit;$('#editBtn').textContent=edit?'TAYYOR':'TAHRIR';renderApps()};
+$('#editBtn').onclick=()=>{edit=!edit;$('#editBtn').textContent=edit?'TAYYOR':'TAHRIR';if(edit)toast("Tugmani bosing: rasm va rang. ✕ bilan o'chiring");renderApps()};
 function renderApps(){const box=$('#apps');box.innerHTML='';
- apps.forEach((a,i)=>{const b=document.createElement('button');b.className='tile';b.style.setProperty('--tc',`var(${TC[i%3]})`);
-  const s=document.createElement('span');s.textContent=a.name.slice(0,2).toUpperCase();const e=document.createElement('em');e.textContent=a.name;b.append(s,e);
-  if(edit){const x=document.createElement('div');x.className='x';x.textContent='✕';b.appendChild(x)}
-  b.onclick=async()=>{vib();try{if(edit){apps=await api('/api/apps/'+i,'DELETE');renderApps()}else{await api('/api/apps/'+i+'/launch','POST');toast(a.name+' ochilmoqda')}}catch(e){fail(e,a.name)}};box.appendChild(b)});
+ apps.forEach((a,i)=>{const st=AS[a.target]||{},b=document.createElement('button');b.className='tile';b.style.setProperty('--tc',st.col||`var(${TC[i%3]})`);
+  let s;if(st.img){s=document.createElement('img');s.src=st.img}else{s=document.createElement('span');s.textContent=st.txt||a.name.slice(0,2).toUpperCase()}
+  const e=document.createElement('em');e.textContent=a.name;b.append(s,e);
+  if(edit){const x=document.createElement('div');x.className='x';x.textContent='✕';x.onclick=async ev=>{ev.stopPropagation();vib();try{apps=await api('/api/apps/'+i,'DELETE');renderApps()}catch(er){fail(er,a.name)}};b.appendChild(x)}
+  b.onclick=async()=>{vib();if(edit){openAS(i);return}try{await api('/api/apps/'+i+'/launch','POST');toast(a.name+' ochilmoqda')}catch(er){fail(er,a.name)}};box.appendChild(b)});
  const p=document.createElement('button');p.className='tile add';p.innerHTML='<span>+</span><em>Qo\'shish</em>';p.onclick=openAdd;box.appendChild(p)}
 async function loadApps(){try{apps=await api('/api/apps');renderApps()}catch(e){}}
 let inst=[];

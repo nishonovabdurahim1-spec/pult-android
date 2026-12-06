@@ -65,7 +65,7 @@ h2{margin:0;font:800 1.25rem var(--m);letter-spacing:.2rem;color:var(--a)}
 .page{padding-left:max(1.25rem,env(safe-area-inset-left));padding-right:max(1.25rem,env(safe-area-inset-right))}
 .tile img{height:2.4rem;width:2.4rem;object-fit:cover;border-radius:.3rem}
 .tile .x{padding:.3rem .65rem}
-input[type=range]{padding:0}input[type=color]{height:2.6rem;padding:.15rem}
+textarea{width:100%;flex:1;background:var(--p);border:.0625rem solid var(--ln);color:var(--tx);font:500 1rem system-ui;padding:.75rem;border-radius:.3rem;resize:none;user-select:text;-webkit-user-select:text;min-height:0}input[type=range]{padding:0}input[type=color]{height:2.6rem;padding:.15rem}
 .cu{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}.cu label{display:flex;flex-direction:column;gap:.3rem;font:600 .7rem var(--m);color:var(--mu)}
 .cs{display:flex;flex-direction:column;gap:.35rem}
 </style></head><body>
@@ -76,7 +76,7 @@ input[type=range]{padding:0}input[type=color]{height:2.6rem;padding:.15rem}
  <div class="hd"><div class="logo">MONITOR</div><div class="hb"><button class="chip t" onclick="openTheme()">TEMA</button><span class="chip ping">PC · --</span></div></div>
  <div class="bd"><div class="pn gp" style="--c1:var(--a)"><div class="lb">CPU</div><div class="g" id="g-cpu" style="--gc:var(--a)"><i>--</i></div></div><div class="pn gp" style="--c1:var(--c)"><div class="lb">GPU HARORATI</div><div class="g" id="g-gt" style="--gc:var(--c)"><i>--</i></div></div><div class="pn gp" style="--c1:var(--a)"><div class="lb">GPU YUKLANISH</div><div class="g" id="g-gl" style="--gc:var(--a)"><i>--</i></div></div><div class="pn gp" style="--c1:var(--b)"><div class="lb">RAM</div><div class="g" id="g-ram" style="--gc:var(--b)"><i>--</i></div></div></div>
  <div class="bd" style="flex:.75">
-  <div class="pn" style="flex:1.3"><div class="lb"><span>O'YIN VAQTI</span><button class="chip t" id="reset">NOLLASH</button></div><div class="big" id="timer">00:00:00</div><div class="bars" id="bars"></div></div>
+  <div class="pn" style="flex:1.3;--c1:var(--c)"><div class="lb">HOZIR IJRO ETILMOQDA</div><div id="nowT" style="font:700 1.25rem system-ui;margin:.5rem 0 .3rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">—</div><div class="ln" id="nowA">Hech narsa ijro etilmayapti</div></div>
   <div class="pn" style="--c1:var(--b)"><div class="lb">HOZIRGI OYNA</div><div class="win" id="win">—</div></div>
  </div>
 </section>
@@ -85,9 +85,8 @@ input[type=range]{padding:0}input[type=color]{height:2.6rem;padding:.15rem}
  <div class="hd"><div class="logo">PULT</div><div class="hb"><button class="chip t" onclick="openTheme()">TEMA</button><span class="chip ping">PC · --</span></div></div>
  <div class="bd">
   <div class="kp">
-   <div class="row"><button class="key" data-key="screenshot"><b>◉</b>Skrinshot</button><button class="key" data-key="record" style="--k:var(--b)"><b>●</b>Yozish</button><button class="key" data-key="mic"><b>◖</b>Mikrofon</button></div>
+   <div class="row"><button class="key" data-key="screenshot"><b>◉</b>Skrinshot</button><button class="key" data-key="alttab" style="--k:var(--b)"><b>⇄</b>Alt+Tab</button><button class="key" data-key="desktop"><b>⌂</b>Desktop</button></div>
    <div class="row"><button class="key" data-key="prev" style="--k:var(--c)"><b>◂◂</b>Oldingi</button><button class="key" data-key="playpause" style="--k:var(--c)"><b>▮▮</b>Pauza</button><button class="key" data-key="next" style="--k:var(--c)"><b>▸▸</b>Keyingi</button></div>
-   <div class="row"><button class="key" data-key="clip"><b>✂</b>Klip</button><button class="key" data-key="alttab" style="--k:var(--b)"><b>⇄</b>Alt+Tab</button><button class="key" data-key="desktop"><b>⌂</b>Desktop</button></div>
   </div>
   <div class="pn" style="--c1:var(--c)"><div class="fds" id="faders"></div></div>
  </div>
@@ -98,14 +97,37 @@ input[type=range]{padding:0}input[type=color]{height:2.6rem;padding:.15rem}
  <div class="bd">
   <div class="kp">
    <div class="row"><button class="pw" data-pw="sleep" style="--k:var(--c)">UXLAT</button><button class="pw" data-pw="lock" style="--k:var(--a)">QULFLA</button><button class="pw" data-pw="restart" style="--k:var(--c)">QAYTA</button><button class="pw" data-pw="shutdown" style="--k:var(--b)">O'CHIR</button></div>
-   <div class="row"><button class="key sm" data-key="mute" style="--k:var(--b)"><b style="font-size:1rem">OVOZ</b>o'chir</button><button class="key sm" data-key="esc"><b style="font-size:1rem">ESC</b></button><button class="key sm" data-key="enter"><b style="font-size:1rem">ENTER</b></button><button class="key sm" data-key="space"><b style="font-size:1rem">SPACE</b></button></div>
-   <div class="pn" style="--c1:var(--b)"><div class="lb">SOG'LIQ</div><div style="font-size:.875rem;margin-top:.4rem" id="brk">Har 45 daqiqada eslatma beriladi</div></div>
+   <div class="row"><button class="key sm" data-key="mute" style="--k:var(--b)"><b style="font-size:1rem">OVOZNI</b>o'chirish</button></div>
+   <div class="pn" style="--c1:var(--b)"><div class="lb"><span>O'CHIRISH TAYMERI</span><button class="chip t" id="tmCancel">BEKOR</button></div><div class="ln" id="tmInfo" style="margin:.3rem 0 .5rem">Taymer qo'yilmagan</div><div class="row"><button class="md" data-tm="15">15 d</button><button class="md" data-tm="30">30 d</button><button class="md" data-tm="60">60 d</button><button class="md" data-tm="120">120 d</button></div></div>
   </div>
   <div class="pn" style="display:flex;flex-direction:column"><div class="lb"><span>ILOVALAR</span><button class="chip t" id="editBtn">TAHRIR</button></div><div class="apps" id="apps"></div></div>
  </div>
 </section>
+
+<section class="page">
+ <div class="hd"><div class="logo">SENSOR</div><div class="hb"><button class="chip t" onclick="openTheme()">TEMA</button><span class="chip ping">PC · --</span></div></div>
+ <div class="bd">
+  <div class="pn" id="pad" style="flex:2;--c1:var(--c);touch-action:none;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden"><img id="scrImg" alt="" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none"><div class="ln" id="padHint" style="pointer-events:none">1 barmoq: sichqoncha<br>bosish: chap klik<br>2 barmoq: aylantirish<br>2 barmoq bosish: o'ng klik<br>EKRAN: kompyuter ekrani shu yerda</div></div>
+  <div class="kp" style="flex:1.6">
+   <div class="row"><button class="key sm" id="mbL" style="--k:var(--a)"><b style="font-size:1rem">CHAP</b></button><button class="key sm" id="mbR" style="--k:var(--b)"><b style="font-size:1rem">O'NG</b></button><button class="key sm" id="scrBtn" style="--k:var(--c)"><b style="font-size:1rem">EKRAN</b></button></div>
+   <div class="row"><input id="tx" placeholder="Matn yozing..." autocomplete="off"></div>
+   <div class="row"><button class="md" id="txGo">YOZISH</button><button class="md" id="txEn">YOZ + ENTER</button></div>
+   <div class="row"><button class="key sm" data-key="backspace"><b style="font-size:1rem">⌫</b></button><button class="key sm" data-key="delete"><b style="font-size:.8rem">DEL</b></button><button class="key sm" data-key="tab"><b style="font-size:.8rem">TAB</b></button><button class="key sm" data-key="esc"><b style="font-size:.8rem">ESC</b></button></div>
+   <div class="row"><button class="key sm" data-key="left" style="--k:var(--c)"><b style="font-size:1.4rem">◂</b></button><button class="key sm" data-key="up" style="--k:var(--c)"><b style="font-size:1.4rem">▴</b></button><button class="key sm" data-key="down" style="--k:var(--c)"><b style="font-size:1.4rem">▾</b></button><button class="key sm" data-key="right" style="--k:var(--c)"><b style="font-size:1.4rem">▸</b></button></div>
+   <div class="row"><button class="key sm" data-key="copy" style="--k:var(--b)"><b style="font-size:.7rem">COPY</b></button><button class="key sm" data-key="paste" style="--k:var(--b)"><b style="font-size:.7rem">PASTE</b></button><button class="key sm" data-key="selall" style="--k:var(--b)"><b style="font-size:.7rem">ALL</b></button><button class="key sm" data-key="undo" style="--k:var(--b)"><b style="font-size:.7rem">UNDO</b></button></div>
+  </div>
+ </div>
+</section>
+
+<section class="page">
+ <div class="hd"><div class="logo">MAKRO</div><div class="hb"><button class="chip t" onclick="openTheme()">TEMA</button><span class="chip ping">PC · --</span></div></div>
+ <div class="bd">
+  <div class="pn" style="flex:1.5;display:flex;flex-direction:column"><div class="lb"><span>MAKROLAR</span><button class="chip t" id="mcEdit">TAHRIR</button></div><div class="apps" id="macros"></div></div>
+  <div class="pn" style="--c1:var(--c);display:flex;flex-direction:column;gap:.5rem"><div class="lb">KLIPBORD</div><textarea id="clipTx" placeholder="Matn..."></textarea><div class="row"><button class="md" id="clGet">OLISH</button><button class="md" id="clSet">YUBORISH</button></div></div>
+ </div>
+</section>
 </div>
-<div class="dots"><i class="on"></i><i></i><i></i></div>
+<div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
 
 <div class="ov" id="setup"><div class="hd"><h2>ULANISH</h2><button class="chip t" onclick="closeOv('setup')">YOPISH</button></div>
 <div class="ln">1. Kompyuterda Pult dasturini oching, QR-kod chiqadi.<br>2. Pastdagi tugmani bosib, uni skanerlang.</div>
@@ -117,6 +139,7 @@ input[type=range]{padding:0}input[type=color]{height:2.6rem;padding:.15rem}
 <div class="row"><button class="md" data-mode="auto">AVTO</button><button class="md" data-mode="wifi">WI-FI</button><button class="md" data-mode="usb">USB</button></div>
 <div class="ln"><b>AVTO:</b> USB kabel ulangan bo'lsa USB, bo'lmasa Wi-Fi ishlatiladi. Kabelni istalgan payt ulab-uzishingiz mumkin, qayta skanerlash shart emas.</div>
 <div class="pn" style="--c1:var(--c)"><div class="lb">USB HOLATI</div><div class="ln" id="cUsb" style="margin-top:.4rem">--</div><div class="ln" style="margin-top:.6rem">USB uchun bir marta: telefonda <b>Sozlamalar → Telefon haqida → Qurilish raqami</b>ni 7 marta bosing, so'ng <b>Dasturchi sozlamalari → USB debugging</b>ni yoqing. Kabelni ulab, telefondagi ruxsatni tasdiqlang.</div></div>
+<div class="pn" style="--c1:var(--b)"><div class="lb">ILOVA YANGILANISHI</div><div class="ln" id="uInfo" style="margin-top:.4rem">--</div><div class="row" style="margin-top:.6rem"><button class="md" id="uChk">TEKSHIRISH</button><button class="go" id="uGo" style="display:none">YANGILASH</button></div></div>
 <button class="go" id="rePair">QAYTA JUFTLASH (QR)</button></div>
 
 <div class="ov" id="theme"><div class="hd"><h2>RANGLAR</h2><button class="chip" onclick="closeOv('theme')">YOPISH</button></div><div class="th" id="thGrid"></div>
@@ -141,6 +164,11 @@ input[type=range]{padding:0}input[type=color]{height:2.6rem;padding:.15rem}
  <div class="lb">RANG</div><input type="color" id="asCol">
  <div class="row"><button class="md" id="asImg">RASM TANLASH</button><button class="md" id="asNoImg">RASMNI OLIB TASHLASH</button></div>
  <button class="go" id="asSave">SAQLASH</button></div>
+<div class="ov" id="mcAdd"><div class="hd"><h2>MAKRO QO'SHISH</h2><button class="chip" onclick="closeOv('mcAdd')">YOPISH</button></div>
+ <input id="mcName" placeholder="Nomi (masalan: Kino rejimi)" maxlength="40"><input id="mcIcon" placeholder="Belgi (emoji yoki 1-3 harf)" maxlength="3">
+ <textarea id="mcSteps" style="min-height:7rem" placeholder="Har qatorda bitta qadam"></textarea>
+ <div class="ln"><b>Qadamlar:</b> <b>key</b> playpause (tugma: playpause, mute, desktop, alttab, copy, paste...) · <b>vol</b> 30 (ovoz %) · <b>app</b> yoki <b>url</b> manzil · <b>wait</b> 1000 (ms) · <b>type</b> matn</div>
+ <button class="go" id="mcSave">SAQLASH</button></div>
 <div class="ov" id="scanView" style="padding:0;background:#000"><video id="scanVid" playsinline muted style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
 <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none"><div style="height:70%;aspect-ratio:1;border:.2rem solid var(--a);clip-path:var(--cut)"></div></div>
 <div class="hd" style="position:relative;padding:.9rem 1.25rem"><h2 style="text-shadow:0 0 .5rem #000">QR-KODNI KO'RSATING</h2><button class="chip" id="scanCancel">BEKOR</button></div></div>
@@ -205,8 +233,9 @@ $('#thGrid').innerHTML='';THEMES.forEach(t=>{const c=t.c||mix(t.a,t.b,.5),b=docu
 applyTheme(localStorage.theme||'aralash');
 /* ---- ulanish (Wi-Fi / USB) ---- */
 const SAVE=(k,v)=>localStorage.setItem(k,JSON.stringify(v)),LOAD=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const APP_BUILD=+'__BUILD__'||0;
 const IS_APP=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
-let PAIR=LOAD('pair',null),MODE=LOAD('mode','auto'),BASE=null,LINK='',connecting=null,INFO=null,started=false,tick=0;
+let PAIR=LOAD('pair',null),MODE=LOAD('mode','auto'),BASE=null,LINK='',connecting=null,INFO=null,started=false,tick=0,lastScan=0;
 if(!IS_APP){BASE='';LINK='web';PAIR=PAIR||{token:'',hosts:[],port:+location.port||8765}}
 const lbl=()=>LINK==='usb'?'USB':LINK==='wifi'?'WI-FI':'PC';
 async function hello(base,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||1200);try{const r=await fetch(base+'/api/hello',{signal:c.signal});const j=await r.json();return j.app==='pult'&&j.id===PAIR.id}catch(e){return false}finally{clearTimeout(t)}}
@@ -216,7 +245,7 @@ async function rediscover(){const subs=[...new Set((PAIR.hosts||[]).map(x=>x.spl
   for(let i=0;i<list.length&&!f;i+=50){const r=await Promise.all(list.slice(i,i+50).map(async x=>(await hello('http://'+x+':'+PAIR.port,700))?x:null));f=r.find(Boolean)||null}
   if(f){PAIR.hosts=[f,...PAIR.hosts.filter(x=>x!==f)];SAVE('pair',PAIR);return{link:'wifi',base:'http://'+f+':'+PAIR.port}}}return null}
 async function connect(){if(connecting)return connecting;
- connecting=(async()=>{const cs=cands(),r=await Promise.all(cs.map(c=>hello(c.base))),k=r.findIndex(Boolean);let c=k>=0?cs[k]:null;if(!c&&MODE!=='usb')c=await rediscover();BASE=c?c.base:null;LINK=c?c.link:'';return !!c})();
+ connecting=(async()=>{const cs=cands(),r=await Promise.all(cs.map(c=>hello(c.base))),k=r.findIndex(Boolean);let c=k>=0?cs[k]:null;if(!c&&MODE!=='usb'&&Date.now()-lastScan>20000){lastScan=Date.now();c=await rediscover()}BASE=c?c.base:null;LINK=c?c.link:'';return !!c})();
  try{return await connecting}finally{connecting=null}}
 let tokenAsk=null,tokenDenied=false,lastFail=0;
 function askToken(){if(tokenDenied)return Promise.resolve(null);
@@ -237,12 +266,12 @@ async function api(path,method='GET',body,retry){
 async function preferUsb(){if(IS_APP&&MODE==='auto'&&LINK==='wifi'&&await hello('http://127.0.0.1:'+PAIR.port,600)){BASE='http://127.0.0.1:'+PAIR.port;LINK='usb'}}
 function housekeeping(){tick++;if(tick%5===0){preferUsb();api('/api/info').then(i=>{INFO=i;updateConn()}).catch(()=>{})}}
 const USBT={ok:'USB ulangan va tayyor',unauthorized:"Telefonda USB debugging ruxsatini tasdiqlang",nodevice:"Kabel ulanmagan yoki USB debugging yoqilmagan",noadb:"Kompyuterda ADB topilmadi (platform-tools papkasi kerak)",error:'ADB xatosi'};
-function updateConn(){$$('.md').forEach(b=>b.classList.toggle('on',b.dataset.mode===MODE));$('#cName').textContent=(PAIR&&PAIR.name)||'—';
+function updateConn(){$$('.md[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===MODE));$('#cName').textContent=(PAIR&&PAIR.name)||'—';
  $('#cLink').textContent=BASE===null?'Hozir: ulanmagan':'Hozir: '+(LINK==='usb'?'USB kabel orqali':LINK==='wifi'?'Wi-Fi orqali':'brauzer orqali');
  $('#cUsb').textContent=INFO?(USBT[INFO.usb]||INFO.usb)+(INFO.usb_only?" · Wi-Fi o'chirilgan (faqat USB)":''):'—'}
-function openConn(){tokenDenied=false;updateConn();$('#conn').classList.add('show')}
+function openConn(){tokenDenied=false;updateConn();showUpd();$('#conn').classList.add('show')}
 function openSetup(){$('#setup').classList.add('show')}
-$$('.md').forEach(b=>b.onclick=()=>{MODE=b.dataset.mode;SAVE('mode',MODE);if(IS_APP)BASE=null;updateConn()});
+$$('.md[data-mode]').forEach(b=>b.onclick=()=>{MODE=b.dataset.mode;SAVE('mode',MODE);if(IS_APP)BASE=null;updateConn()});
 $$('.ping').forEach(e=>{e.onclick=openConn;e.style.cursor='pointer'});
 $('#rePair').onclick=()=>{closeOv('conn');openSetup()};
 async function pairFrom(txt){let d;try{d=JSON.parse(txt)}catch(e){return toast("Bu Pult QR-kodi emas")}
@@ -276,15 +305,69 @@ const hist=Array(16).fill(0);
 async function poll(){const t=performance.now();
  try{const s=await api('/api/status');housekeeping();const ms=Math.round(performance.now()-t);$$('.ping').forEach(e=>e.textContent=lbl()+' · '+ms+'ms');
   setG('g-cpu',s.cpu,'%');setG('g-gt',s.gpu_temp,'°C');setG('g-gl',s.gpu_load,'%');setG('g-ram',s.ram,'%');
-  $('#win').textContent=s.window||'—';hist.push(s.cpu);hist.shift();$('#bars').innerHTML=hist.map(h=>`<b style="height:${Math.max(4,h)}%"></b>`).join('')}
+  $('#win').textContent=s.window||'—'}
  catch(e){$$('.ping').forEach(x=>x.textContent=e&&e.message==='auth'?'KOD KERAK':'OFFLINE')}
  setTimeout(poll,1500)}
-/* ---- taymer va dam olish ---- */
-if(!localStorage.start)localStorage.start=Date.now();
-$('#reset').onclick=()=>{localStorage.start=Date.now();localStorage.brk=0;toast('Taymer nolga tushirildi')};
-setInterval(()=>{const d=Date.now()-localStorage.start,s=Math.floor(d/1000),f=n=>String(n).padStart(2,'0');
- $('#timer').textContent=f(Math.floor(s/3600))+':'+f(Math.floor(s/60)%60)+':'+f(s%60);
- const k=Math.floor(d/2700000);if(k>(+localStorage.brk||0)){localStorage.brk=k;vib([200,100,200]);toast("45 daqiqa o'tdi: suv iching, dam oling")}},1000);
+/* ---- ijro etilayotgan musiqa ---- */
+async function loadMedia(){if(!started)return;try{const m=await api('/api/media');$('#nowT').textContent=m.title||'—';$('#nowA').textContent=m.title?((m.artist?m.artist+' · ':'')+(m.playing?'ijro etilmoqda':'pauza')):'Hech narsa ijro etilmayapti'}catch(e){}}
+setInterval(loadMedia,5000);
+/* ---- o'chirish taymeri ---- */
+let tmEnd=0;
+const fmtT=s=>{const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=s%60,f=n=>String(n).padStart(2,'0');return(h?h+':':'')+f(m)+':'+f(x)};
+function showTm(){const l=Math.max(0,Math.round((tmEnd-Date.now())/1000));$('#tmInfo').textContent=tmEnd&&l>0?"Kompyuter "+fmtT(l)+" dan keyin o'chadi":"Taymer qo'yilmagan";if(tmEnd&&l<=0)tmEnd=0}
+async function loadTm(){if(!started)return;try{const t=await api('/api/timer');tmEnd=t.left?Date.now()+t.left*1000:0;showTm()}catch(e){}}
+setInterval(showTm,1000);setInterval(loadTm,10000);
+$$('[data-tm]').forEach(b=>b.onclick=async()=>{vib();try{const t=await api('/api/timer','POST',{minutes:+b.dataset.tm});tmEnd=Date.now()+t.left*1000;showTm();toast(b.dataset.tm+" daqiqadan keyin o'chadi")}catch(e){fail(e,'Taymer')}});
+$('#tmCancel').onclick=async()=>{vib();try{await api('/api/timer','DELETE');tmEnd=0;showTm();toast('Taymer bekor qilindi')}catch(e){fail(e,'Taymer')}};
+/* ---- sensorli panel (sichqoncha) ---- */
+const pad=$('#pad');let mv={x:0,y:0,w:0},mvBusy=false,gs=null,mq=Promise.resolve();
+const mouse=b=>{mq=mq.then(()=>api('/api/mouse','POST',b)).catch(()=>{})};
+async function flushM(){if(mvBusy||(!mv.x&&!mv.y&&!mv.w))return;mvBusy=true;const b={dx:Math.trunc(mv.x),dy:Math.trunc(mv.y),wheel:Math.trunc(mv.w)};mv.x-=b.dx;mv.y-=b.dy;mv.w-=b.wheel;if(b.dx||b.dy||b.wheel){try{await api('/api/mouse','POST',b)}catch(e){}}mvBusy=false}
+setInterval(flushM,30);
+const avgT=ts=>{let x=0,y=0;for(const t of ts){x+=t.clientX;y+=t.clientY}return{x:x/ts.length,y:y/ts.length}};
+pad.addEventListener('touchstart',e=>{e.preventDefault();if(scrMode)return;const a=avgT(e.touches);if(!gs)gs={t:Date.now(),max:0,moved:0};gs.max=Math.max(gs.max,e.touches.length);gs.lx=a.x;gs.ly=a.y},{passive:false});
+pad.addEventListener('touchmove',e=>{e.preventDefault();if(!gs)return;const a=avgT(e.touches),dx=a.x-gs.lx,dy=a.y-gs.ly;gs.lx=a.x;gs.ly=a.y;gs.moved+=Math.abs(dx)+Math.abs(dy);
+ if(e.touches.length>=2)mv.w+=dy*6;else{const k=1.2+Math.min(Math.hypot(dx,dy)/10,2.5);mv.x+=dx*k;mv.y+=dy*k}},{passive:false});
+pad.addEventListener('touchend',e=>{e.preventDefault();if(scrMode)return;if(e.touches.length){const a=avgT(e.touches);gs.lx=a.x;gs.ly=a.y;return}
+ if(gs&&gs.moved<10&&Date.now()-gs.t<300){vib(8);mouse({click:gs.max>=2?'right':'left'})}gs=null},{passive:false});
+pad.addEventListener('touchcancel',()=>{gs=null});
+[['mbL','left'],['mbR','right']].forEach(([id,btn])=>{const e=$('#'+id);
+ const dn=ev=>{ev.preventDefault();vib(8);e.classList.add('on');mouse({down:btn})},up=ev=>{ev.preventDefault();e.classList.remove('on');mouse({up:btn})};
+ e.addEventListener('touchstart',dn,{passive:false});e.addEventListener('touchend',up,{passive:false});e.addEventListener('touchcancel',up,{passive:false});
+ e.onclick=()=>{if(!IS_APP){mouse({click:btn})}}});
+async function sendTx(en){const v=$('#tx').value;if(!v&&!en)return toast('Matn yozing');vib();try{await api('/api/type','POST',{text:v,enter:en});$('#tx').value='';toast('Yuborildi')}catch(e){fail(e,'Matn')}}
+/* ---- ekranni ko'rish (Sensor sahifasida, EKRAN tugmasi) ---- */
+const sImg=$('#scrImg'),pageIdx=()=>Math.round(pager.scrollLeft/pager.clientWidth),HINT0=$('#padHint').innerHTML;
+let scrMode=false,scrOn=false,scrUrl=null,sPos=null,sT=null,sG=null;
+async function scrLoop(){if(scrOn)return;scrOn=true;if(BASE===null)try{await api('/api/info')}catch(e){}
+ while(scrMode&&pageIdx()===3&&!document.hidden){try{const r=await fetch(BASE+'/api/screen?w=1000&q=45',{headers:{'X-Token':PAIR.token}});if(!r.ok)throw 0;const u=URL.createObjectURL(await r.blob());sImg.src=u;$('#padHint').style.display='none';if(scrUrl)URL.revokeObjectURL(scrUrl);scrUrl=u}
+  catch(e){$('#padHint').style.display='';$('#padHint').textContent='Ekran olinmadi: ulanishni tekshiring';await new Promise(r=>setTimeout(r,1500))}
+  await new Promise(r=>setTimeout(r,60))}
+ scrOn=false}
+function setScr(on){scrMode=on;$('#scrBtn').classList.toggle('on',on);sImg.style.display=on?'':'none';const h=$('#padHint');h.innerHTML=HINT0;h.style.display=on?'none':'';if(on)scrLoop()}
+$('#scrBtn').onclick=()=>{vib();setScr(!scrMode)};
+pager.addEventListener('scroll',()=>{if(scrMode&&pageIdx()===3)scrLoop()});
+function sFrac(t){const r=pad.getBoundingClientRect(),nw=sImg.naturalWidth||1,nh=sImg.naturalHeight||1,k=Math.min(r.width/nw,r.height/nh),w=nw*k,h=nh*k,ox=r.left+(r.width-w)/2,oy=r.top+(r.height-h)/2;return{ax:Math.min(1,Math.max(0,(t.clientX-ox)/w)),ay:Math.min(1,Math.max(0,(t.clientY-oy)/h))}}
+pad.addEventListener('touchstart',e=>{if(!scrMode)return;const t=e.touches[0];sPos=sFrac(t);sG={t:Date.now(),x:t.clientX,y:t.clientY,moved:0,long:false};clearTimeout(sT);sT=setTimeout(()=>{if(sG&&sG.moved<10){sG.long=true;vib(20);mouse({...sPos,click:'right'})}},550)},{passive:false});
+pad.addEventListener('touchmove',e=>{if(!scrMode||!sG)return;const t=e.touches[0];sG.moved=Math.max(sG.moved,Math.hypot(t.clientX-sG.x,t.clientY-sG.y));sPos=sFrac(t)},{passive:false});
+pad.addEventListener('touchend',e=>{if(!scrMode)return;clearTimeout(sT);if(sG&&!sG.long&&sG.moved<10&&Date.now()-sG.t<500){vib(8);mouse({...sPos,click:'left'})}sG=null},{passive:false});
+pad.addEventListener('touchcancel',()=>{clearTimeout(sT);sG=null});
+setInterval(()=>{if(scrMode&&sG&&sPos&&sG.moved>=10)mouse(sPos)},50);
+/* ---- makrolar va klipbord ---- */
+let macros=[],mcEdit=false;
+async function loadMacros(){try{macros=await api('/api/macros');renderMacros()}catch(e){}}
+function renderMacros(){const box=$('#macros');box.innerHTML='';
+ macros.forEach((m,i)=>{const b=document.createElement('button');b.className='tile';b.style.setProperty('--tc',`var(${TC[i%3]})`);
+  const s=document.createElement('span');s.textContent=m.icon||m.name.slice(0,2).toUpperCase();const e=document.createElement('em');e.textContent=m.name;b.append(s,e);
+  if(mcEdit){const x=document.createElement('div');x.className='x';x.textContent='✕';x.onclick=async ev=>{ev.stopPropagation();try{macros=await api('/api/macros/'+i,'DELETE');renderMacros()}catch(er){fail(er,'Makro')}};b.appendChild(x)}
+  b.onclick=async()=>{vib();if(mcEdit)return;try{await api('/api/macros/'+i+'/run','POST');toast(m.name+' bajarilmoqda')}catch(er){fail(er,m.name)}};box.appendChild(b)});
+ const p=document.createElement('button');p.className='tile add';p.innerHTML="<span>+</span><em>Qo'shish</em>";p.onclick=()=>$('#mcAdd').classList.add('show');box.appendChild(p)}
+$('#mcEdit').onclick=()=>{mcEdit=!mcEdit;$('#mcEdit').textContent=mcEdit?'TAYYOR':'TAHRIR';renderMacros()};
+$('#mcSave').onclick=async()=>{const name=$('#mcName').value.trim(),steps=$('#mcSteps').value.trim();if(!name||!steps)return toast('Nom va qadamlar kerak');
+ try{macros=await api('/api/macros','POST',{name,icon:$('#mcIcon').value.trim(),steps});renderMacros();closeOv('mcAdd');$('#mcName').value=$('#mcIcon').value=$('#mcSteps').value=''}catch(e){fail(e,'Makro')}};
+$('#clGet').onclick=async()=>{try{const r=await api('/api/clip');$('#clipTx').value=r.text||'';toast('Olindi')}catch(e){fail(e,'Klipbord')}};
+$('#clSet').onclick=async()=>{try{await api('/api/clip','POST',{text:$('#clipTx').value});toast('Kompyuter klipbordiga yuborildi')}catch(e){fail(e,'Klipbord')}};
+$('#txGo').onclick=()=>sendTx(false);$('#txEn').onclick=()=>sendTx(true);
 /* ---- tugmalar ---- */
 $$('[data-key]').forEach(b=>b.onclick=async()=>{vib();b.classList.add('on');setTimeout(()=>b.classList.remove('on'),150);try{await api('/api/key','POST',{id:b.dataset.key})}catch(e){fail(e,'Tugma')}});
 $$('[data-pw]').forEach(b=>{const l=b.textContent;let armed=0;b.onclick=async()=>{vib();if(!armed){armed=1;b.textContent='TASDIQLA?';setTimeout(()=>{armed=0;b.textContent=l},3000)}else{armed=0;b.textContent=l;try{await api('/api/power','POST',{action:b.dataset.pw});toast('Buyruq yuborildi')}catch(e){fail(e,'Buyruq')}}}});
@@ -316,6 +399,16 @@ function showInst(){const q=$('#q').value.toLowerCase(),box=$('#inst');box.inner
 $('#q').oninput=showInst;
 $('#mg').onclick=async()=>{const n=$('#mn').value.trim(),t=$('#mt').value.trim();if(!n||!t)return toast('Nomi va yo\'lni yozing');
  try{apps=await api('/api/apps','POST',{name:n,target:t});renderApps();closeOv('add');$('#mn').value=$('#mt').value=''}catch(e){fail(e,"Qo'shib bo'lmadi")}};
-function start(){if(started){loadVol();loadApps();return}started=true;poll();loadVol();loadApps()}
+/* ---- ilovani kompyuterdan yangilash ---- */
+const fmtB=n=>{const s=String(n);return s.length===10?`20${s.slice(0,2)}-${s.slice(2,4)}-${s.slice(4,6)} ${s.slice(6,8)}:${s.slice(8,10)}`:'#'+n};
+let UPD={build:0},updBusy=false;
+function showUpd(msg){const i=$('#uInfo'),g=$('#uGo'),nw=UPD.build>APP_BUILD;
+ if(msg)i.textContent=msg;else i.innerHTML=(IS_APP?`Telefonda: <b>${APP_BUILD?fmtB(APP_BUILD):"noma'lum"}</b><br>Kompyuterda: <b>${UPD.build?fmtB(UPD.build):"yangi fayl yo'q"}</b><br>${nw?'<b>Yangi versiya bor.</b>':UPD.build?'Ilova yangi.':"Yangi APK ni kompyuterdagi Pult yangilanish papkasiga qo'ying (tray ikonka: Yangilanish papkasi)."}`:'Faqat Android ilovada ishlaydi.');
+ g.style.display=nw&&IS_APP&&window.PultUpdater?'':'none'}
+async function checkUpd(manual){if(!IS_APP)return;try{UPD=await api('/api/update');showUpd();if(UPD.build>APP_BUILD)toast('Yangi versiya bor: ULANISH bo\'limida YANGILASH');else if(manual)toast('Ilova yangi')}catch(e){if(manual)toast("Tekshirib bo'lmadi")}}
+window.pultUpd=(p,m)=>{if(p===-1){updBusy=false;showUpd('Xato: '+m)}else if(p===-2){updBusy=false;showUpd('Ruxsat bering: "Shu manbadan o\'rnatish" ni yoqing, so\'ng qaytib YANGILASH ni bosing.')}else if(p>=101){updBusy=false;showUpd("O'rnatish oynasi ochildi. Tasdiqlang.")}else $('#uInfo').textContent='Yuklanmoqda: '+p+'%'};
+$('#uChk').onclick=()=>checkUpd(true);
+$('#uGo').onclick=()=>{if(updBusy||!window.PultUpdater)return;if(BASE===null)return toast('Kompyuter ulanmagan');updBusy=true;$('#uInfo').textContent='Yuklanmoqda: 0%';PultUpdater.install(BASE+'/api/update/apk',PAIR.token)};
+function start(){if(started){loadVol();loadApps();return}started=true;poll();loadVol();loadApps();setTimeout(()=>{checkUpd();loadMedia();loadTm();loadMacros()},1500)}
 if(IS_APP&&!PAIR)openSetup();else start();
 </script></body></html>
